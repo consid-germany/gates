@@ -27,7 +27,7 @@ axum = "0.8.9"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
 chrono = { version = "0.4.45", features = ["serde"] }
-aws-sdk-dynamodb = "1.116.0"
+aws-sdk-dynamodb = { version = "1.116.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
 aws-config = "1.8.18"
 itertools = "0.15.0"
 tower-http = { version = "0.7.0", features = ["trace"] }
