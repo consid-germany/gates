@@ -1,14 +1,12 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import page from './+page.svelte';
 import { render } from 'vitest-browser-svelte';
 import { getGroups, type Group } from '$lib/api';
 import { page as browserPage } from 'vitest/browser';
 
-beforeEach(() => {
-	vi.mock('$lib/api', () => ({
-		getGroups: vi.fn()
-	}));
-});
+vi.mock('$lib/api', () => ({
+	getGroups: vi.fn()
+}));
 
 afterEach(() => {
 	vi.resetAllMocks();
