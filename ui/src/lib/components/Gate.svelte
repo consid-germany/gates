@@ -99,12 +99,12 @@
 							class="flex w-full rounded-lg bg-gray-200 px-3 py-2 dark:bg-gray-600 dark:text-gray-400"
 						>
 							<div class="flex grow flex-col">
-								<span class="gate-comment-created text-[0.6em] text-gray-500 dark:text-gray-400"
-									>{new Date(comment.created).toLocaleString()}</span
-								>
-								<span class="gate-comment-message text-gray-600 dark:text-gray-300"
-									>{comment.message}</span
-								>
+								<span class="gate-comment-created text-[0.6em] text-gray-500 dark:text-gray-400">
+									{new Date(comment.created).toLocaleString()}
+								</span>
+								<span class="gate-comment-message text-gray-600 dark:text-gray-300">
+									{comment.message}
+								</span>
 							</div>
 							<button
 								onclick={() => removeCommentFromGate(comment.id)}
