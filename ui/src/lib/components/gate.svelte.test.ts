@@ -22,12 +22,12 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-it('should show service of gate', () => {
+it('should show service of gate', async () => {
 	// given
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -36,12 +36,12 @@ it('should show service of gate', () => {
 	expect(gateService?.innerHTML).toEqual('some-service');
 });
 
-it('should show environment of gate', () => {
+it('should show environment of gate', async () => {
 	// given
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -50,12 +50,12 @@ it('should show environment of gate', () => {
 	expect(environment?.innerHTML).toEqual(expect.stringContaining('some-environment'));
 });
 
-it('should show state of gate', () => {
+it('should show state of gate', async () => {
 	// given
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -64,12 +64,12 @@ it('should show state of gate', () => {
 	expect(gateState?.innerHTML).toEqual(expect.stringContaining('open'));
 });
 
-it('should show last modification of gate', () => {
+it('should show last modification of gate', async () => {
 	// given
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -78,12 +78,12 @@ it('should show last modification of gate', () => {
 	expect(lastModified?.innerHTML).toEqual(new Date(gate.last_updated).toLocaleString());
 });
 
-it('should show comments of gate', () => {
+it('should show comments of gate', async () => {
 	// given
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -109,7 +109,7 @@ it('should show gate state loading when clicking gate state button', async () =>
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -129,7 +129,7 @@ it('should toggle gate state when clicking gate state button', async () => {
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -165,7 +165,7 @@ it('should should show error if toggling gate state fails', async () => {
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -210,7 +210,7 @@ it('should show comment loading when adding new comment', async () => {
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -232,7 +232,7 @@ it('should show clear comment message input when submitting new comment', async 
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -264,7 +264,7 @@ it('should show updated gate comments when adding new comment', async () => {
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -310,7 +310,7 @@ it('should should show error if adding new comment fails', async () => {
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -364,7 +364,7 @@ it('should show updated gate comments when removing comment', async () => {
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
@@ -399,7 +399,7 @@ it('should should show error if removing comment fails', async () => {
 	const gate = someGate('open');
 
 	// when
-	const { container } = render(GateComponent, {
+	const { container } = await render(GateComponent, {
 		gate
 	});
 
