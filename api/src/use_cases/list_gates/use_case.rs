@@ -88,12 +88,12 @@ fn ordered_by_group(gates: Vec<Gate>) -> Vec<models::Group> {
                     .unwrap()
             });
             services.push(models::Service {
-                name: service.clone(),
+                name: service,
                 environments,
             });
         }
         groups.push(models::Group {
-            name: group.clone(),
+            name: group,
             services,
         });
     }

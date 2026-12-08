@@ -14,12 +14,12 @@ afterEach(() => {
 	vi.resetAllMocks();
 });
 
-it('should show loading spinner when loading gates', () => {
+it('should show loading spinner when loading gates', async () => {
 	// given
 	vi.mocked(getGroups).mockImplementation(() => new Promise(() => {}));
 
 	// when
-	const { container } = render(page);
+	const { container } = await render(page);
 
 	// then
 	const spinner = container.querySelector('.loading-spinner');
@@ -34,7 +34,7 @@ it('should show gate groups in tabs', async () => {
 	vi.mocked(getGroups).mockResolvedValue(getTestGates());
 
 	// when
-	const { container } = render(page);
+	const { container } = await render(page);
 
 	// then
 	await vi.waitFor(() => {
@@ -53,7 +53,7 @@ it('should show gates of selected group', async () => {
 	vi.mocked(getGroups).mockResolvedValue(getTestGates());
 
 	// when
-	const { container } = render(page);
+	const { container } = await render(page);
 
 	// then
 	await vi.waitFor(() => {
@@ -76,7 +76,7 @@ it('should show gates of other tab', async () => {
 	vi.mocked(getGroups).mockResolvedValue(getTestGates());
 
 	// when
-	const { container } = render(page);
+	const { container } = await render(page);
 
 	// then
 	await vi.waitFor(() => {
@@ -111,7 +111,7 @@ it('should show error message if loading gates fails', async () => {
 	});
 
 	// when
-	const { container } = render(page);
+	const { container } = await render(page);
 
 	// then
 	await vi.waitFor(() => {
