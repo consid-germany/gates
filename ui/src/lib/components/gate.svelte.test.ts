@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import GateComponent from './Gate.svelte';
 import {
 	addCommentToGate,
@@ -10,13 +10,11 @@ import {
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 
-beforeEach(() => {
-	vi.mock('$lib/api', () => ({
-		toggleGateState: vi.fn(),
-		addCommentToGate: vi.fn(),
-		removeCommentFromGate: vi.fn()
-	}));
-});
+vi.mock('$lib/api', () => ({
+	toggleGateState: vi.fn(),
+	addCommentToGate: vi.fn(),
+	removeCommentFromGate: vi.fn()
+}));
 
 afterEach(() => {
 	vi.restoreAllMocks();
