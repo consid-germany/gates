@@ -30,7 +30,7 @@ jobs:
           workspaces: "api"
 
       - name: Install cargo-lambda
-        uses: jaxxstorm/action-install-gh-release@v3.0.0
+        uses: jaxxstorm/action-install-gh-release@v4.0.0
         with:
           repo: cargo-lambda/cargo-lambda
           cache: enable
@@ -45,7 +45,7 @@ jobs:
           cache-dependency-path: cdk
           node-version: lts/*
 
-      - uses: cycjimmy/semantic-release-action@v6
+      - uses: cycjimmy/semantic-release-action@v8
         with:
           dry_run: ${{ github.event.inputs.dry_run == 'true' }}
           extra_plugins: |
