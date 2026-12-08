@@ -8,12 +8,12 @@
 		Spinner,
 		ToolbarButton
 	} from 'flowbite-svelte';
-	import IconClock from '$lib/icons/IconClock.svelte';
-	import IconDelete from '$lib/icons/IconDelete.svelte';
-	import IconSend from '$lib/icons/IconSend.svelte';
-	import IconWarn from '$lib/icons/IconWarn.svelte';
-	import type { Gate } from '$lib/api';
-	import * as api from '$lib/api';
+	import IconClock from '#lib/icons/IconClock.svelte';
+	import IconDelete from '#lib/icons/IconDelete.svelte';
+	import IconSend from '#lib/icons/IconSend.svelte';
+	import IconWarn from '#lib/icons/IconWarn.svelte';
+	import type { Gate } from '#lib/api.ts';
+	import * as api from '#lib/api.ts';
 
 	let { gate }: { gate: Gate } = $props();
 

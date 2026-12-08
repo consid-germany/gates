@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Service from './Service.svelte';
-	import type { Group } from '$lib/api';
+	import type { Group } from '#lib/api.ts';
 
 	export let group: Group;
 </script>

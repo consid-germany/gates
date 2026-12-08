@@ -1,6 +1,6 @@
 import createClient from 'openapi-fetch';
 import type { components, paths } from '../../../ui/src/lib/generated/api';
-import { PUBLIC_API_BASE_URL } from '$env/static/public';
+import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 const client = createClient<paths>({
 	baseUrl: PUBLIC_API_BASE_URL
