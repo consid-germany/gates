@@ -30,7 +30,7 @@ jobs:
           workspaces: "api"
 
       - name: Install cargo-lambda
-        uses: jaxxstorm/action-install-gh-release@v3.0.0
+        uses: jaxxstorm/action-install-gh-release@v4.0.0
         with:
           repo: cargo-lambda/cargo-lambda
           cache: enable
@@ -39,7 +39,7 @@ jobs:
         with:
           zig-version: 0.11.0
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           cache: 'npm'
           cache-dependency-path: cdk
