@@ -6,7 +6,7 @@ import {
 	type Group,
 	removeCommentFromGate,
 	toggleGateState
-} from '$lib/api';
+} from '#lib/api.ts';
 import createClient from 'openapi-fetch';
 
 const clientMock = createClient();

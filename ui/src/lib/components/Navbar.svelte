@@ -1,6 +1,6 @@
 <script>
 	import { DarkMode, Navbar, NavBrand } from 'flowbite-svelte';
-	import logo from '$lib/assets/logo.png';
+	import logo from '#lib/assets/logo.png';
 </script>
 
 <Navbar>

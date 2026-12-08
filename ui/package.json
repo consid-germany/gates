@@ -18,6 +18,9 @@
 	},
 	"homepage": "https://github.com/consid-germany/gates",
 	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
@@ -30,7 +33,8 @@
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright test",
-		"postinstall": "openapi-typescript ./../openapi.yaml -o src/lib/generated/api.d.ts"
+		"generate:openapi-types": "npm exec --yes --package=openapi-typescript@7.13.0 --package=typescript@5.9.3 -- openapi-typescript ./../openapi.yaml -o src/lib/generated/api.d.ts",
+		"postinstall": "npm run generate:openapi-types"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^2.1.1",
@@ -38,7 +42,7 @@
 		"@fontsource-variable/plus-jakarta-sans": "^5.3.0",
 		"@playwright/test": "^1.65.2",
 		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^2.70.3",
+		"@sveltejs/kit": "3.5.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26",
@@ -49,7 +53,6 @@
 		"flowbite-svelte": "^1.33.1",
 		"globals": "^17.15.0",
 		"openapi-fetch": "^0.17.0",
-		"openapi-typescript": "^7.13.0",
 		"playwright": "^1.61.1",
 		"prettier": "^3.10.2",
 		"prettier-plugin-svelte": "^4.2.0",
@@ -57,7 +60,7 @@
 		"svelte": "^5.60.2",
 		"svelte-check": "^4.7.9",
 		"tailwindcss": "^4.3.2",
-		"typescript": "^5.9.3",
+		"typescript": "6.0.2",
 		"typescript-eslint": "^8.74.0",
 		"vite": "^8.4.1",
 		"vitest": "5.1.2",

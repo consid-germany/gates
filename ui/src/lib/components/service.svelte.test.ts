@@ -1,7 +1,11 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import ServiceComponent from './Service.svelte';
-import { type Service } from '$lib/api';
+import { type Service } from '#lib/api.ts';
 import { render } from 'vitest-browser-svelte';
+
+vi.mock('$app/env/public', () => ({
+	PUBLIC_API_BASE_URL: 'http://localhost:9000/api'
+}));
 
 it('should show gate for each environment of service', async () => {
 	// given
