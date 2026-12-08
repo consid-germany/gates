@@ -1,20 +1,11 @@
-use async_trait::async_trait;
 use openapi::models;
 use openapi::models::Config;
 
 use crate::clock::Clock;
 use crate::types::BusinessWeek;
 
-#[derive(Debug, PartialEq, Eq)]
-pub enum Error {}
-
-#[async_trait]
 pub trait UseCase {
-    async fn execute(
-        &self,
-        clock: &(dyn Clock + Send + Sync),
-        business_week: BusinessWeek,
-    ) -> Result<Config, Error>;
+    fn execute(&self, clock: &(dyn Clock + Send + Sync), business_week: BusinessWeek) -> Config;
 }
 
 pub fn create() -> impl UseCase {
@@ -24,15 +15,10 @@ pub fn create() -> impl UseCase {
 #[derive(Clone)]
 struct UseCaseImpl {}
 
-#[async_trait]
 impl UseCase for UseCaseImpl {
-    async fn execute(
-        &self,
-        clock: &(dyn Clock + Send + Sync),
-        business_week: BusinessWeek,
-    ) -> Result<Config, Error> {
+    fn execute(&self, clock: &(dyn Clock + Send + Sync), business_week: BusinessWeek) -> Config {
         let openapi_business_week: models::BusinessWeek = business_week.into();
-        Ok(Config::new(clock.now().to_rfc3339(), openapi_business_week))
+        Config::new(clock.now().to_rfc3339(), openapi_business_week)
     }
 }
 
@@ -71,8 +57,7 @@ mod unit_tests {
         case(test_data(), test_data().into()),
         case(BusinessWeek::default(), BusinessWeek::default().into()),
     )]
-    #[tokio::test]
-    async fn should_get_config(
+    fn should_get_config(
         business_week: BusinessWeek,
         expected_business_times: models::BusinessWeek,
     ) {
@@ -84,11 +69,9 @@ mod unit_tests {
         mock_clock.expect_now().return_const(now);
 
         // when
-        let actual = UseCaseImpl {}.execute(&mock_clock, business_week).await;
+        let config_result = UseCaseImpl {}.execute(&mock_clock, business_week);
 
         // then
-        assert!(actual.is_ok());
-        let config_result = actual.unwrap();
         assert_eq!(config_result.system_time, now.to_rfc3339());
         assert_eq!(config_result.business_week, expected_business_times);
     }
