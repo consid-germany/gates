@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
 	addCommentToGate,
 	type Gate,
@@ -11,19 +11,17 @@ import createClient from 'openapi-fetch';
 
 const clientMock = createClient();
 
-beforeAll(() => {
-	vi.mock('openapi-fetch', () => {
-		const mockClient = {
-			DELETE: vi.fn(),
-			POST: vi.fn(),
-			PUT: vi.fn(),
-			GET: vi.fn()
-		};
+vi.mock('openapi-fetch', () => {
+	const mockClient = {
+		DELETE: vi.fn(),
+		POST: vi.fn(),
+		PUT: vi.fn(),
+		GET: vi.fn()
+	};
 
-		return {
-			default: () => mockClient
-		};
-	});
+	return {
+		default: () => mockClient
+	};
 });
 
 afterEach(() => {

@@ -3,7 +3,7 @@ import GroupComponent from './Group.svelte';
 import { type Group } from '$lib/api';
 import { render } from 'vitest-browser-svelte';
 
-it('should show services of group', () => {
+it('should show services of group', async () => {
 	// given
 	const group: Group = {
 		name: 'some-group',
@@ -24,7 +24,7 @@ it('should show services of group', () => {
 	};
 
 	// when
-	const { container } = render(GroupComponent, {
+	const { container } = await render(GroupComponent, {
 		group
 	});
 
