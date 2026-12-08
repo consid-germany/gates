@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Gate from './Gate.svelte';
-	import type { Service } from '$lib/api';
+	import type { Service } from '#lib/api.ts';
 
 	export let service: Service;
 </script>

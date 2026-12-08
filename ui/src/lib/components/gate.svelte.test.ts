@@ -6,11 +6,11 @@ import {
 	type GateState,
 	removeCommentFromGate,
 	toggleGateState
-} from '$lib/api';
+} from '#lib/api.ts';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 
-vi.mock('$lib/api', () => ({
+vi.mock('#lib/api.ts', () => ({
 	toggleGateState: vi.fn(),
 	addCommentToGate: vi.fn(),
 	removeCommentFromGate: vi.fn()

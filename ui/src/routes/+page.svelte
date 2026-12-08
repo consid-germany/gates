@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Spinner, TabItem, Tabs } from 'flowbite-svelte';
 
-	import { getGroups } from '$lib/api';
-	import Group from '$lib/components/Group.svelte';
+	import { getGroups } from '#lib/api.ts';
+	import Group from '#lib/components/Group.svelte';
 
 	const groups = getGroups();
 </script>

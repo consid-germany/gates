@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import '@fontsource-variable/plus-jakarta-sans';
-	import Navbar from '$lib/components/Navbar.svelte';
+	import Navbar from '#lib/components/Navbar.svelte';
 	let { children } = $props();
 </script>
 
