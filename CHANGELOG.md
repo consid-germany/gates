@@ -1,3 +1,11 @@
+## [1.4.1](https://github.com/consid-germany/gates/compare/v1.4.0...v1.4.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** resolve Dependabot security alerts (cross-spawn, source-map-js, xmldom) ([#918](https://github.com/consid-germany/gates/issues/918)) ([76f0029](https://github.com/consid-germany/gates/commit/76f002943d5ee893929cda51c5bfff6fca360770))
+* **deps:** resolve security alerts for rustls, undici, vite, vitest and postcss ([#919](https://github.com/consid-germany/gates/issues/919)) ([ba9b042](https://github.com/consid-germany/gates/commit/ba9b0429bf97f441da04b3540b89d8318065d738))
+
 # [1.4.0](https://github.com/consid-germany/gates/compare/v1.3.3...v1.4.0) (2026-07-07)
 
 
