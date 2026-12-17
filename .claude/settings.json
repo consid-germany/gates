@@ -1,0 +1,75 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(.claude/scripts/verify.sh*)",
+      "Bash(.claude/scripts/full-build.sh*)",
+      "Bash(.claude/scripts/related-tests.sh*)",
+      "Bash(.claude/scripts/mutation-check.sh*)",
+      "Bash(.claude/scripts/worktree-check.sh*)",
+      "Bash(.claude/scripts/merge-package.sh*)",
+      "Bash(.claude/scripts/run-app.sh*)",
+      "Bash(.claude/scripts/deps.sh check*)",
+      "Bash(.claude/scripts/check-docs-index.sh)",
+      "Bash(.claude/scripts/check-architecture.sh*)",
+      "Bash(.claude/scripts/check-diagrams.sh*)",
+      "Bash(.claude/scripts/check-file-sizes.sh*)",
+      "Bash(.claude/scripts/pre-commit.sh)",
+      "Bash(.claude/scripts/secret-scan.sh)",
+      "Bash(.claude/scripts/secret-scan.sh --*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/agent-type-hook.sh" },
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/trace.sh hook" }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/deps-hook.sh" },
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/commit-guard-hook.sh" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/docs-index-hook.sh" }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/trace.sh hook" }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/trace.sh hook" }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/trace.sh hook" }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash .claude/scripts/statusline.sh"
+  }
+}
