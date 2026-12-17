@@ -14,6 +14,39 @@ A gates application comprises the following three components:
 2. **ui**: Web frontend providing a user interface to view and toggle gates as well as to add comments to gates (useful to indicate why a gate is in a certain state).
 3. **action**: GitHub Action which can be used within GitHub Action workflows to check the state of a gate and stop the pipeline if the gate is in `closed` state.
 
+## Vision
+
+> **gates makes deployments controllable and auditable – with a switch that developers like to use and auditors accept.**
+
+gates combines the speed of continuous deployment with the evidence that change management requires. It stays lightweight, runs in your own account and is open source.
+
+**What success looks like:** A team deploys many times a day without asking for permission. A freeze closes every affected pipeline across all repositories with a single click. Production approvals happen where the deployment happens, with a ticket reference and a second pair of eyes. During an audit, someone exports the log, and the question "who allowed this, when and why?" is answered in minutes.
+
+### Who it is for
+
+| Role | What gates offers |
+| --- | --- |
+| Development teams | Pipelines run without waiting as long as the gate is open – no tickets for routine deployments |
+| Release and change managers | Freeze calendar, four-eyes approvals, an overview of all environments |
+| Operations and on-call | One emergency stop for all deployments to an environment, with notifications |
+| Information security and auditors | A complete, exportable log per gate |
+
+### Guiding principles
+
+1. **Closed when in doubt:** If a gate is missing, its state is unclear or the API is unreachable, the pipeline stops. Exceptions are explicit and per environment.
+2. **Approve where you deploy:** The switch lives in the pipeline, not in a distant ticket system. gates connects to ITSM tools instead of replacing them.
+3. **Evidence as a by-product:** Every change is recorded with person, time, reason and ticket – without extra work.
+4. **In your own account:** You run gates yourself. Your data never leaves your AWS account.
+5. **As trustworthy as the control itself:** protected history, reviews, immutable releases and a public channel for reporting vulnerabilities.
+6. **Stay lean:** Anything a team cannot set up in 30 minutes does not belong in the core.
+7. **Reliable for existing users:** New capabilities are opt-in. What works today keeps working after an update. Breaking changes only come with a major release and a deprecation period.
+
+### What gates is not
+
+- **Not an ITSM system:** Change requests, CAB and CMDB stay in Jira, ServiceNow and the like. gates links to them.
+- **Not a deployment engine:** gates decides *whether* to deploy, not *how*.
+- **Not a feature flag system:** gates controls deliveries, not features inside running software.
+
 ## Demo
 
 You can check out a demo of the gates ui here: https://gates.consid.tech.
