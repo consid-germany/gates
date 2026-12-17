@@ -1,0 +1,25 @@
+# The stories behind the rules of the agent workflow
+
+The rules in `.claude/` (agents, rules, skills) say what to do. This page records the incident behind a rule, where
+there is one, so the rule files stay short. Nothing here is a rule of its own; agents do not need to read this page.
+
+Add new rows at the top. One row per rule: where the rule lives and what happened, with numbers where there are any.
+
+| Rule (where) | What happened |
+|---|---|
+| Complexity limits in the linter, simplicity as a Should, new exceptions listed individually in the final report (rules/architecture.md, reviewer, delegate, new-exceptions.sh) | Inherited experience: accepted mutants and disabled lint rules were visible only in the diff; the round report said "116 caught, 0 survived" while 13 justified exceptions had piled up. |
+| Flaky tests take priority over all other work (rules/testing.md, implementer, delegate, ci-failure) | Known failure pattern: a wobbly test makes the mutation run, gates and review random; a real red is dismissed as "the flaky test again", and runs are repeated until they are green. |
+| Architecture and diagrams checked against the code (check-architecture.sh, check-diagrams.sh, rules/architecture.md) | Known failure pattern: the module table and diagrams describe the state at the time they were written; new dependencies come in with work packages, the docs do not, and the review sees only the diff. |
+| Quality gates before every commit as a Git hook, `--no-verify` blocked (CLAUDE.md, pre-commit.sh, secret-scan.sh, commit-guard-hook.sh) | Known failure pattern: a key that has been committed once stays in the history and counts as leaked, even if a later commit deletes it. Checks that run only in the final build find it too late. |
+| A brief gives each agent its own working folder (delegate, "Implementer brief") | Inherited experience: parallel agents told "take your own subfolder" picked the same one and overwrote each other's scripts. |
+| A design that relies on a third-party tool names its measured behavior (delegate, "Implementer brief") | Inherited experience: two implementer rounds failed on assumptions drawn from a server's source code: a lock file it never creates, and an order decided by its own race. |
+| A spike gets a time box (delegate, "Spiker brief") | Inherited experience: a cold project import through a build server alone took 9 minutes. |
+| Shared declarations of parallel work packages have exactly one owner (delegate, "Parallel work packages") | Inherited experience: two work packages declared the same callback; the merge had no text conflict and then failed to build because of the duplicate declaration. |
+| A manual counter-test runs under `timeout 600` (rules/testing.md) | Inherited experience: a counter-test that removed a read access ended in an error dialog and hung for 34 minutes. |
+| Before "equivalent", try the usual distinguishing inputs (test-audit, `backfill-brief.md`) | Inherited experience: claims that fell in review: a readable instead of an unreadable entry, a selector called twice, a store with a throwing getter, a folder without permissions, `/dev/null` and `/dev/zero` for limits. |
+| An agreed fix checks every place that does the same thing (test-audit, `backfill-brief.md`) | Inherited experience: the fix for a number conversion took three review rounds before it reached its siblings. |
+| Gap scans run on at most two trees at once, with a watchdog (test-audit, "Backfilling gaps") | Inherited experience: a scan over about 1,700 files took about 4 hours; two unthrottled trees filled 17.3 of 17.8 GB of memory. |
+| New third-party packages only with approval, builds only from the lock file without network access, package commands blocked (CLAUDE.md, deps.sh, deps-hook.sh) | Known attack pattern: language models invent plausible package names, attackers register them with malicious code ("slopsquatting"). Build scripts run it on the first build, before any review. Red therefore means a young package, a young version or a package without a repository. |
+| Raise specific versions with `deps.sh update`, accept young versions with a reason using `deps.sh accept` (CLAUDE.md, deps.sh) | Inherited experience: the fix for a known vulnerability was only 9 days old and therefore red; with no intended path, it was raised by hand past the block. |
+| Follow-up runs mutate only what is new (`--since-last`), at most two per work package (delegate, "Review loop") | Inherited experience: without a limit, the mutation run went over all files 6 to 7 times after a work package was approved, 20–29 minutes each time; almost 4 hours in total after the "Merge: yes". |
+| The first mutation run runs in parallel with the review, the mutants in parallel (`MUTATION_JOBS`) (delegate, implementer) | Inherited experience: three to four runs per work package of 1–7 minutes each, waited for one after another, made up a large part of a round's waiting time; parallel mutants alone shortened a run only by a factor of about 1.8. |

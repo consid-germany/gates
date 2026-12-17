@@ -1,0 +1,53 @@
+name: harness
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  docs-and-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check docs index
+        run: .claude/scripts/check-docs-index.sh
+
+      - name: Check architecture tables
+        run: .claude/scripts/check-architecture.sh
+
+      - name: Check diagram sources
+        run: .claude/scripts/check-diagrams.sh
+
+      - name: Scan for secrets
+        run: .claude/scripts/secret-scan.sh --all
+
+  # A pull request that changes code must also touch docs/ (ADR, feature page or index), or carry the label `no-docs`
+  # (for refactorings and fixes that change no documented behavior). Dependabot and release commits are exempt.
+  docs-updated:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Require documentation for code changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          NO_DOCS: ${{ contains(github.event.pull_request.labels.*.name, 'no-docs') }}
+        run: |
+          changed="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
+          code="$(printf '%s\n' "$changed" | grep -E '^(api|ui|action|cdk)/|^openapi\.yaml$|^action\.yaml$' \
+            | grep -vE '(^|/)(package-lock\.json|Cargo\.lock)$' || true)"
+          docs="$(printf '%s\n' "$changed" | grep -E '^docs/' || true)"
+          if [ -z "$code" ]; then echo "No code changes."; exit 0; fi
+          if [ -n "$docs" ]; then echo "Code and docs changed."; exit 0; fi
+          if [ "$NO_DOCS" = "true" ]; then echo "Label no-docs set: documentation not required."; exit 0; fi
+          echo "::error::This pull request changes code but nothing under docs/."
+          echo "Update the feature page in docs/features/ or add an ADR in docs/adr/ (with a row in docs/index.md)."
+          echo "If no documented behavior changes, add the label 'no-docs'."
+          printf 'Changed code:\n%s\n' "$code"
+          exit 1

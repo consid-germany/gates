@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Git hook: quality gates before every commit (.claude/scripts/pre-commit.sh). Set up by install.sh with
+# `git config core.hooksPath .claude/githooks`.
+exec "$(git rev-parse --show-toplevel)/.claude/scripts/pre-commit.sh"

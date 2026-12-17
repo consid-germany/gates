@@ -141,6 +141,26 @@ The repository contains a directory for each component of the gates application:
 
 If you want to work on one or multiple of the components, follow the instructions of the following sections which will provide detailed information on how to setup the different components of the gates application.
 
+#### Documentation and Development Workflow
+
+Every change keeps the documentation in `docs/` up to date (entry point: [docs/index.md](docs/index.md)):
+
+- **Features** are described in `docs/features/` (template: `docs/features/template.md`). A pull request that changes a feature updates its page.
+- **Important decisions** are recorded as ADRs in `docs/adr/` (template: `docs/adr/template.md`). Existing decisions are documented there, too.
+- **Every new document** gets a row in `docs/index.md`.
+- **Public contracts stay backward compatible** (API, action inputs and outputs, CDK construct props); see [ADR 0007](docs/adr/0007-public-contracts-and-backward-compatibility.md).
+
+CI checks the index and fails a pull request that changes code without touching `docs/`, unless it has the label `no-docs`.
+
+The repository also contains a workflow for AI coding agents (Claude Code): `CLAUDE.md` and `.claude/` (agents, skills, rules, scripts), described in [ADR 0001](docs/adr/0001-agent-workflow.md). Its quality gates run as a Git pre-commit hook. To enable them in your clone, run once:
+
+```bash
+git config core.hooksPath .claude/githooks
+```
+
+The gates are `.claude/scripts/pre-commit.sh` (secrets, format, lint, docs index, architecture, file sizes, packages); you can also run it by hand.
+The gates build offline from the lock files, so install the packages first: `npm ci` in `ui/`, `action/` and `cdk/`, and in `api/` generate the models with `bash scripts/generate_openapi_models.sh` (Docker) before `cargo fetch`. A stale `api/openapi/` folder from an older checkout makes Cargo rewrite `api/Cargo.lock`; regenerate it instead of committing that change.
+
 #### Developer Quick Start: `action` Component
 
 The following instructions will help you with setting up the `action` component of the gates application. The component is provided in the `action` directory. After cloning the repository, change to the `action` directory and follow the instructions below.
